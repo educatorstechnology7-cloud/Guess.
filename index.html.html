@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>გამოიცანი თანამედროვე ლიდერი და მკვლევარი</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ===== დიზაინის ცვლადები და თემა ===== */
+    :root {
+      --bg-main: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f8;
+      --navy: #14213d;
+      --navy-light: #223663;
+      --accent: #0f766e;
+      --accent-light: #e6f6f4;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --text-main: #1e293b;
+      --text-muted: #5b667a;
+      --border: #d9e1ee;
+      --shadow-sm: 0 2px 10px rgba(20, 33, 61, 0.06);
+      --shadow-md: 0 10px 28px rgba(20, 33, 61, 0.1);
+      --shadow-lg: 0 18px 42px rgba(20, 33, 61, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: 'Inter', 'Noto Sans Georgian', 'Sylfaen', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(rgba(15, 118, 110, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(20, 33, 61, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ===== სათაური და ნავიგაცია ===== */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 1.25rem 1.5rem 0;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0d9488 0%, #38bdf8 100%);
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: 0.15px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .status-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      font-family: var(--font);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 12px 12px 0 0;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-main);
+      color: var(--navy);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ===== მთავარი კონტეინერი ===== */
+    main {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== ბარათები და ღილაკები ===== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 1.75rem;
+    }
+
+    .btn {
+      font-family: var(--font);
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 0.72rem 1.3rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(20, 33, 61, 0.2);
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, #0d9488 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+    .btn-accent:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #f59e0b 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.24);
+    }
+    .btn-gold:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--navy);
+    }
+    .btn-outline:hover {
+      background: var(--bg-soft);
+      border-color: var(--navy);
+    }
+
+    .btn-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* ===== საწყისი ეკრანი (Quiz Intro) ===== */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .intro-title {
+      font-size: 1.95rem;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+    }
+
+    .intro-title span { color: var(--accent); }
+
+    .intro-desc {
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+      font-size: 0.98rem;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .form-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text-main);
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    /* ===== ქვიზის ინტერფეისი ===== */
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-meta {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .meta-badge {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #dde4ef;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent) 0%, #0284c7 100%);
+      transition: width 0.35s ease;
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .portrait-frame {
+      background: linear-gradient(145deg, #f8fafc, #e2e8f0);
+      border: 5px solid #fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .portrait-media {
+      width: 100%;
+      aspect-ratio: 13 / 14;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-media svg,
+    .portrait-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .clue-tag {
+      margin-top: 0.75rem;
+      background: rgba(20, 33, 61, 0.06);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.84rem;
+      color: var(--navy);
+      font-style: italic;
+    }
+
+    .field-tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .question-text {
+      font-size: 1.32rem;
+      color: var(--navy);
+      line-height: 1.38;
+      margin-bottom: 1.25rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .option-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      font-family: var(--font);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f0fdfa;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option-btn.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .option-btn:disabled { cursor: default; opacity: 0.92; }
+
+    .fact-box {
+      display: none;
+      background: var(--bg-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .fact-box.correct-box { border-left-color: var(--success); background: var(--success-light); }
+    .fact-box.wrong-box { border-left-color: var(--danger); background: var(--danger-light); }
+
+    .fact-box h4 { font-size: 0.98rem; margin-bottom: 0.35rem; color: var(--navy); }
+    .fact-box p { font-size: 0.9rem; color: var(--text-main); }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1.25rem;
+    }
+
+    /* ===== შედეგების ეკრანი + AI ანალიზი ===== */
+    .result-hero {
+      text-align: center;
+      padding: 1.25rem 1rem 1.75rem;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-medal {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488 0%, #38bdf8 100%);
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1rem;
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.3);
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .stat-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--navy); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); }
+
+    .ai-panel {
+      background: linear-gradient(135deg, #f0fdfa 0%, #f1f5f9 100%);
+      border: 1.5px solid #99f6e4;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .ai-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--navy) 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .ai-title-tag {
+      display: inline-block;
+      background: var(--gold-light);
+      color: #92400e;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .ai-subbox {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .ai-subbox h5 { color: var(--navy); margin-bottom: 0.35rem; font-size: 0.9rem; }
+
+    /* ===== შეფასების ბანკი ===== */
+    .bank-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-group {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .score-pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .score-high { background: var(--success-light); color: var(--success); }
+    .score-mid { background: var(--gold-light); color: #92400e; }
+    .score-low { background: var(--danger-light); color: var(--danger); }
+
+    /* ===== გალერეა / ბიოგრაფიები ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .bio-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bio-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .bio-portrait {
+      background: #0f172a;
+      aspect-ratio: 13 / 12;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bio-portrait svg,
+    .bio-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bio-body {
+      padding: 1.15rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .bio-body h3 { color: var(--navy); font-size: 1.08rem; }
+    .bio-role { font-size: 0.82rem; color: var(--gold); font-weight: 700; }
+    .bio-body p { font-size: 0.86rem; color: var(--text-muted); flex: 1; }
+
+    .upload-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+    }
+
+    .file-input-hidden { display: none; }
+
+    /* ===== მოდალი ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 33, 61, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 600px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .intro-title { font-size: 1.5rem; }
+      header { padding: 1rem 1rem 0; }
+      main { padding: 1.25rem 0.9rem 2.5rem; }
+    }
+
+    /* 8-პასუხიანი ბადის ადაპტაცია ექსპერტის ამოცნობის კითხვებისთვის */
+    .options-grid.eight-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 720px) {
+      .options-grid.eight-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- სათაური და ნავიგაცია -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🧭</div>
+          <div>
+            <h1>გამოიცანი თანამედროვე ლიდერი და მკვლევარი</h1>
+            <p>ქართველი და საერთაშორისო ექსპერტები • კიბერუსაფრთხოება, სამართალი, AI, კლიმატი, რობოტიკა, VR</p>
+          </div>
+        </div>
+        <div class="status-badge">⚡ მუშაობს ოფლაინ რეჟიმშიც • ფოტოს ატვირთვის მხარდაჭერით</div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="მთავარი ნავიგაცია">
+        <button class="tab-btn active" data-tab="quiz-tab">🎯 ტესტი</button>
+        <button class="tab-btn" data-tab="bank-tab">📊 შეფასების ბანკი & AI</button>
+        <button class="tab-btn" data-tab="gallery-tab">🖼️ ექსპერტების გალერეა</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== ტაბი 1: ტესტი ===== -->
+    <section id="quiz-tab" class="tab-panel active">
+      <!-- 1. საწყისი ეკრანი -->
+      <div id="quiz-intro" class="card">
+        <div class="intro-grid">
+          <div>
+            <h2 class="intro-title">გამოიცანი <span>თანამედროვე ლიდერები</span> და მკვლევრები!</h2>
+            <p class="intro-desc">
+              გაეცანით და შეამოწმეთ თქვენი ცოდნა 8 გამორჩეული ექსპერტის შესახებ: <strong>მაქსიმ იავიჩი</strong>, <strong>ზვიად გაბისონია</strong>, <strong>რატი სხირტლაძე</strong>, <strong>თეა მეფარიშვილი</strong>, <strong>გიგი გიორგაძე</strong>, <strong>ნიკოლოზ მესხიძე</strong>, <strong>ავთანდილ მღებრიშვილი</strong> და <strong>სელესტინო მაგილეიში</strong>. ტესტი მოიცავს 8 კითხვას ექსპერტებზე და 12 დარგობრივ კითხვას თითოეული ექსპერტის სპეციალობიდან, ხოლო <strong>ჩაშენებული AI შემფასებელი</strong> გაანალიზებს თქვენს შედეგს.
+            </p>
+            <div class="feature-pills">
+              <span class="pill">🛡️ კიბერუსაფრთხოება</span>
+              <span class="pill">⚖️ სამართალი</span>
+              <span class="pill">🤖 ფიზიკა-მათემატიკა & AI</span>
+              <span class="pill">🎓 განათლება და ტექნოლოგიები</span>
+              <span class="pill">🌐 ხელოვნური ინტელექტის ასოციაცია</span>
+              <span class="pill">🌦️ კლიმატი და ატმოსფერო</span>
+              <span class="pill">🦾 რობოტიკა და ინჟინერია</span>
+              <span class="pill">🥽 VR და იმერსიული ტექნოლოგიები</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--accent); font-weight: 600;">
+              💡 რჩევა მასწავლებლისთვის: „ექსპერტების გალერეაში“ შეგიძლიათ ატვირთოთ რეალური ფოტოები და ისინი ავტომატურად გამოჩნდება ტესტშიც!
+            </p>
+          </div>
+
+          <div class="form-box">
+            <h3 style="color: var(--navy); margin-bottom: 1rem;">🧑‍🎓 მონაწილის მონაცემები</h3>
+            <div class="form-group">
+              <label for="student-name">სახელი და გვარი</label>
+              <input type="text" id="student-name" class="form-control" placeholder="მაგ: ნინო ბერიძე" />
+              <div id="name-error" class="error-msg">გთხოვთ შეიყვანოთ სახელი და გვარი.</div>
+            </div>
+            <div class="form-group">
+              <label for="student-class">კლასი / ჯგუფი</label>
+              <select id="student-class" class="form-control">
+                <option value="VIII კლასი">VIII კლასი</option>
+                <option value="IX კლასი">IX კლასი</option>
+                <option value="X კლასი">X კლასი</option>
+                <option value="XI კლასი">XI კლასი</option>
+                <option value="XII კლასი">XII კლასი</option>
+                <option value="სტუდენტი" selected>სტუდენტი</option>
+                <option value="მასწავლებელი / მკვლევარი">მასწავლებელი / მკვლევარი</option>
+              </select>
+            </div>
+            <button id="start-quiz-btn" class="btn btn-accent" style="width: 100%; margin-top: 0.5rem;">
+              🚀 ტესტის დაწყება (20 კითხვა)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. აქტიური ტესტი -->
+      <div id="quiz-active" class="card" style="display: none;">
+        <div class="quiz-topbar">
+          <div class="quiz-meta">
+            <span class="meta-badge" id="active-student-badge">👤 მოსწავლე</span>
+            <span class="meta-badge" id="question-counter">კითხვა 1 / 20</span>
+            <span class="meta-badge" id="score-badge">⭐ ქულა: 0</span>
+            <span class="meta-badge" id="hint-count-badge">💡 მინიშნება: 0</span>
+          </div>
+          <span class="meta-badge" id="timer-badge">⏱️ 00:00</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="portrait-frame">
+            <div class="portrait-media" id="portrait-container"></div>
+            <button id="show-clue-btn" class="btn btn-outline" style="width: 100%; margin-top: 0.75rem; font-size: 0.84rem; padding: 0.55rem 0.75rem;">
+              💡 მინიშნების გახსნა (-0.25 ქულა)
+            </button>
+            <div class="clue-tag" id="portrait-clue" style="display: none;"></div>
+          </div>
+
+          <div>
+            <span class="field-tag" id="question-field">დარგი</span>
+            <h3 class="question-text" id="question-text"></h3>
+
+            <div class="options-grid" id="options-container"></div>
+
+            <div class="fact-box" id="fact-box">
+              <h4 id="fact-title"></h4>
+              <p id="fact-text"></p>
+            </div>
+
+            <div class="quiz-actions">
+              <button id="next-btn" class="btn btn-primary" style="display: none;">
+                შემდეგი კითხვა →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ტესტის შედეგი და AI ანალიზი -->
+      <div id="quiz-result" class="card" style="display: none;">
+        <div class="result-hero">
+          <div class="badge-medal" id="result-medal">🏆</div>
+          <h2 style="color: var(--navy); font-size: 1.75rem;" id="result-greeting">ყოჩაღ!</h2>
+          <p style="color: var(--text-muted); margin-top: 0.3rem;" id="result-subtitle"></p>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat-card">
+            <div class="stat-value" id="res-score">0/20</div>
+            <div class="stat-label">ქულა</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="res-percent">0%</div>
+            <div class="stat-label">შედეგი (%)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="res-time">0 წმ</div>
+            <div class="stat-label">დახარჯული დრო</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="res-hints">0</div>
+            <div class="stat-label">მინიშნება</div>
+          </div>
+        </div>
+
+        <div class="ai-panel" id="result-ai-panel"></div>
+
+        <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; justify-content: center;">
+          <button id="retry-btn" class="btn btn-gold">🔄 თავიდან გავლა</button>
+          <button id="go-bank-btn" class="btn btn-primary">📊 შეფასების ბანკში ნახვა</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ტაბი 2: შეფასების ბანკი & AI ===== -->
+    <section id="bank-tab" class="tab-panel">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 style="color: var(--navy); margin-bottom: 1rem;">🤖 AI კლასის საერთო მიმოხილვა</h2>
+        <div class="result-stats" style="margin-top: 0;">
+          <div class="stat-card">
+            <div class="stat-value" id="bank-total-attempts">0</div>
+            <div class="stat-label">სულ ცდა</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="bank-avg-percent">0%</div>
+            <div class="stat-label">საშუალო შედეგი</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="bank-avg-time">0 წმ</div>
+            <div class="stat-label">საშუალო დრო</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="font-size: 1.05rem;" id="bank-top-student">—</div>
+            <div class="stat-label">საუკეთესო მონაწილე</div>
+          </div>
+        </div>
+        <div class="ai-panel" style="margin-bottom: 0;" id="class-ai-summary"></div>
+      </div>
+
+      <div class="card">
+        <div class="bank-toolbar">
+          <div class="search-group">
+            <input type="text" id="bank-search" class="form-control" style="max-width: 240px;" placeholder="🔍 ძებნა სახელით ან ბეიჯით..." />
+            <select id="bank-filter-class" class="form-control" style="max-width: 185px;">
+              <option value="ALL">ყველა ჯგუფი</option>
+            </select>
+            <select id="bank-sort" class="form-control" style="max-width: 180px;">
+              <option value="date_desc">თარიღი (ახალი)</option>
+              <option value="percent_desc">შედეგი (მაღალი)</option>
+              <option value="percent_asc">შედეგი (დაბალი)</option>
+              <option value="time_asc">დრო (სწრაფი)</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <button id="export-csv-btn" class="btn btn-accent">📥 Excel / CSV ექსპორტი</button>
+            <button id="reset-bank-btn" class="btn btn-danger">🗑️ ბანკის გასუფთავება</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>მონაწილე</th>
+                <th>ჯგუფი</th>
+                <th>თარიღი</th>
+                <th>ქულა</th>
+                <th>პროცენტი</th>
+                <th>დრო / მინიშნება</th>
+                <th>AI ბეიჯი</th>
+                <th>ქმედება</th>
+              </tr>
+            </thead>
+            <tbody id="bank-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ტაბი 3: ექსპერტების გალერეა ===== -->
+    <section id="gallery-tab" class="tab-panel">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 style="color: var(--navy); margin-bottom: 0.35rem;">🖼️ ექსპერტების გალერეა და ფოტოების მართვა</h2>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">
+          აქ შეგიძლიათ გაეცნოთ თითოეული ლიდერისა და მკვლევრის პროფილს. ღილაკით <strong>„ატვირთე სურათი“</strong> შეგიძლიათ მიაბათ რეალური ფოტო — იგი შეინახება ბრაუზერში და ავტომატურად გამოჩნდება ტესტშიც!
+        </p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    შექმნილია საგანმანათლებლო პროექტისთვის • „გამოიცანი თანამედროვე ლიდერი და მკვლევარი“ • ყველა მონაცემი და ატვირთული ფოტო ინახება ლოკალურად ბრაუზერში
+  </footer>
+
+  <!-- მოდალი AI დეტალური ანგარიშისთვის -->
+  <div class="modal-backdrop" id="ai-modal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="color: var(--navy);" id="modal-title">AI შეფასება</h3>
+        <button class="btn btn-outline" id="close-modal-btn" style="padding: 0.35rem 0.7rem;">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 1. თემატური SVG ავატარების გენერატორი =====
+    const AVATARS = {
+      maxim: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-m" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#1e3a5f"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-m)"/>
+          <g fill="#22d3ee" opacity="0.16" font-family="monospace" font-size="12">
+            <text x="14" y="28">01011001 1010</text>
+            <text x="14" y="48">11000101 0011</text>
+            <text x="145" y="262">AES-256</text>
+          </g>
+          <path d="M130 58 L190 84 V136 C190 176 164 206 130 220 C96 206 70 176 70 136 V84 Z" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="3"/>
+          <circle cx="130" cy="118" r="28" fill="#e2c2a2"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#1e40af"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#dbeafe"/>
+          <path d="M126 184 L130 218 L134 184 Z" fill="#0f172a"/>
+          <text x="130" y="255" text-anchor="middle" fill="#67e8f9" font-size="13" font-family="sans-serif" font-weight="bold">🛡️ CYBERSECURITY</text>
+        </svg>`,
+      zviad: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-z" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1c1917"/>
+              <stop offset="100%" stop-color="#3f2e1d"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-z)"/>
+          <circle cx="130" cy="126" r="82" fill="rgba(245,158,11,0.11)" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="130" y="72" text-anchor="middle" font-size="40">⚖️</text>
+          <circle cx="130" cy="122" r="28" fill="#e8c7a6"/>
+          <path d="M104 114 Q130 88 156 114 Q146 98 130 98 Q114 98 104 114 Z" fill="#2c2520"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#1e293b"/>
+          <path d="M114 176 L130 208 L146 176 Z" fill="#ffffff"/>
+          <path d="M126 184 L130 220 L134 184 Z" fill="#1e3a8a"/>
+          <text x="130" y="255" text-anchor="middle" fill="#fcd34d" font-size="13" font-family="sans-serif" font-weight="bold">⚖️ LAW & INNOVATION</text>
+        </svg>`,
+      rati: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-r" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#042f2e"/>
+              <stop offset="100%" stop-color="#0f766e"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-r)"/>
+          <g fill="#5eead4" opacity="0.22" font-family="serif" font-size="18" font-weight="bold">
+            <text x="18" y="42">∫ f(x)dx</text>
+            <text x="168" y="46">E = mc²</text>
+            <text x="20" y="220">ა ბ გ</text>
+          </g>
+          <circle cx="130" cy="122" r="78" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2"/>
+          <text x="130" y="76" text-anchor="middle" font-size="36">🧠</text>
+          <circle cx="130" cy="124" r="28" fill="#ebd0b3"/>
+          <path d="M103 116 Q130 90 157 116 Q146 100 130 100 Q114 100 103 116 Z" fill="#3b2f26"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#134e4a"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#ccfbf1"/>
+          <text x="130" y="255" text-anchor="middle" fill="#99f6e4" font-size="12.5" font-family="sans-serif" font-weight="bold">ENAGRAM • AI & MATH</text>
+        </svg>`,
+      tea: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-t" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#312e81"/>
+              <stop offset="100%" stop-color="#6d28d9"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-t)"/>
+          <circle cx="130" cy="124" r="80" fill="rgba(255,255,255,0.09)" stroke="#c4b5fd" stroke-width="2"/>
+          <text x="130" y="74" text-anchor="middle" font-size="36">🎓</text>
+          <path d="M98 134 Q96 92 130 90 Q164 92 162 134 Q168 164 152 178 H108 Q92 164 98 134 Z" fill="#3f271b"/>
+          <circle cx="130" cy="124" r="27" fill="#f2d5bc"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#4c1d95"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#ede9fe"/>
+          <text x="130" y="255" text-anchor="middle" fill="#ddd6fe" font-size="12.5" font-family="sans-serif" font-weight="bold">EDTECH • INNOVATION</text>
+        </svg>`,
+      gigi: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-g)"/>
+          <circle cx="130" cy="124" r="80" fill="rgba(147,197,253,0.14)" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="130" y="74" text-anchor="middle" font-size="36">🤖</text>
+          <circle cx="130" cy="124" r="28" fill="#e9cdb0"/>
+          <path d="M104 116 Q130 92 156 116 Q146 102 130 102 Q114 102 104 116 Z" fill="#1e293b"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#1d4ed8"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#eff6ff"/>
+          <text x="130" y="255" text-anchor="middle" fill="#bfdbfe" font-size="12.5" font-family="sans-serif" font-weight="bold">GAIA • AI GEORGIA</text>
+        </svg>`,
+      nikoloz: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-n" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0c4a6e"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-n)"/>
+          <path d="M0 198 Q65 182 130 198 T260 198 V280 H0 Z" fill="rgba(255,255,255,0.14)"/>
+          <circle cx="130" cy="122" r="78" fill="rgba(186,230,253,0.14)" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="130" y="74" text-anchor="middle" font-size="36">🌦️</text>
+          <circle cx="130" cy="124" r="28" fill="#ebd0b3"/>
+          <path d="M104 116 Q130 92 156 116 Q146 102 130 102 Q114 102 104 116 Z" fill="#1e293b"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#0369a1"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#e0f2fe"/>
+          <text x="130" y="255" text-anchor="middle" fill="#bae6fd" font-size="12" font-family="sans-serif" font-weight="bold">NC STATE • CLIMATE</text>
+        </svg>`,
+      avtandil: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-a" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3f1d0b"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-a)"/>
+          <circle cx="130" cy="124" r="78" fill="rgba(254,215,170,0.14)" stroke="#fdba74" stroke-width="2"/>
+          <text x="130" y="74" text-anchor="middle" font-size="36">🦾</text>
+          <circle cx="130" cy="124" r="28" fill="#e8c7a6"/>
+          <path d="M104 116 Q130 90 156 116 Q146 101 130 101 Q114 101 104 116 Z" fill="#292524"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#9a3412"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#ffedd5"/>
+          <text x="130" y="255" text-anchor="middle" fill="#fed7aa" font-size="12" font-family="sans-serif" font-weight="bold">ROBOTICS • GEORGIA</text>
+        </svg>`,
+      celestino: `
+        <svg viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-c" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4c0519"/>
+              <stop offset="100%" stop-color="#e11d48"/>
+            </linearGradient>
+          </defs>
+          <rect width="260" height="280" fill="url(#bg-c)"/>
+          <circle cx="130" cy="124" r="78" fill="rgba(254,205,211,0.14)" stroke="#fda4af" stroke-width="2" stroke-dasharray="5 5"/>
+          <text x="130" y="74" text-anchor="middle" font-size="36">🥽</text>
+          <circle cx="130" cy="124" r="28" fill="#ebd0b3"/>
+          <rect x="103" y="114" width="54" height="16" rx="6" fill="#0f172a" stroke="#fda4af" stroke-width="2"/>
+          <path d="M84 218 Q130 165 176 218 L184 280 H76 Z" fill="#881337"/>
+          <path d="M114 176 L130 206 L146 176 Z" fill="#ffe4e6"/>
+          <text x="130" y="255" text-anchor="middle" fill="#fecdd3" font-size="12" font-family="sans-serif" font-weight="bold">VR TECH • PORTUGAL</text>
+        </svg>`
+    };
+
+    // ===== 2. ექსპერტების ბაზა =====
+    const EXPERTS = [
+      {
+        id: 'maxim',
+        name: 'მაქსიმ იავიჩი',
+        role: 'კიბერუსაფრთხოების პროფესორი',
+        field: 'კიბერუსაფრთხოება',
+        bio: 'კიბერუსაფრთხოების პროფესორი და მკვლევარი, რომელიც აქტიურად მუშაობს ინფორმაციული უსაფრთხოების, კრიპტოგრაფიისა და ციფრული თავდაცვის თანამედროვე მიმართულებებზე.',
+        achievements: 'ციფრული უსაფრთხოების საგანმანათლებლო პროგრამები, კრიპტოგრაფია და კიბერცნობიერების განვითარება.',
+        clue: 'მისი საქმიანობა მჭიდროდ უკავშირდება მონაცემთა დაცვას, კრიპტოგრაფიას და კიბერშეტევებისგან თავდაცვას.',
+        domainQuestions: [
+          {
+            prompt: 'კიბერუსაფრთხოებაში რომელი მეთოდი უზრუნველყოფს მონაცემების წაკითხვისგან დაცვას გასაღების გარეშე?',
+            options: ['შიფრაცია (Encryption)', 'ქეშირება (Caching)', 'კომპრესია (Compression)', 'ინდექსირება (Indexing)'],
+            correctAnswer: 'შიფრაცია (Encryption)',
+            explanation: 'შიფრაცია გარდაქმნის მონაცემებს წაუკითხავ ფორმატად, რომლის გაშიფვრაც მხოლოდ შესაბამისი გასაღებითაა შესაძლებელი.'
+          },
+          {
+            prompt: 'რას ნიშნავს ფიშინგი (Phishing) კიბერუსაფრთხოების კონტექსტში?',
+            options: ['სოციალური ინჟინერიის შეტევას ყალბი შეტყობინებებით', 'პროცესორის გაგრილების რეჟიმს', 'სარეზერვო ასლის ავტომატურ წაშლას', 'ქსელური კაბელის ფიზიკურ დაზიანებას'],
+            correctAnswer: 'სოციალური ინჟინერიის შეტევას ყალბი შეტყობინებებით',
+            explanation: 'ფიშინგი არის თავდასხმის ტიპი, როდესაც შემტევი ცდილობს მომხმარებლისგან პაროლების ან მონაცემების მიღებას.'
+          }
+        ],
+        svg: AVATARS.maxim
+      },
+      {
+        id: 'zviad',
+        name: 'ზვიად გაბისონია',
+        role: 'სამართლის დოქტორი',
+        field: 'სამართალი',
+        bio: 'სამართლის დოქტორი და პროფესორი, რომელიც იკვლევს სამართლებრივ სისტემებს, ტექნოლოგიების რეგულირებასა და სამართლიანობის თანამედროვე გამოწვევებს.',
+        achievements: 'სამართლისა და ინოვაციების კვეთის კვლევები, აკადემიური საქმიანობა და საგანმანათლებლო ლიდერობა.',
+        clue: 'მას აქვს სამართლის დოქტორის ხარისხი და ხშირად მონაწილეობს ტექნოლოგიებისა და სამართლის განხილვებში.',
+        domainQuestions: [
+          {
+            prompt: 'რა არის AI ჰალუცინაციის (Hallucination) მთავარი სამართლებრივი და ეთიკური რისკი?',
+            options: ['მცდარი ან გამოგონილი ინფორმაციის სარწმუნოდ წარმოჩენა', 'მონაცემთა ბაზის სრული წაშლა', 'კლავიატურის განლაგების შეცვლა', 'ეკრანის სიკაშკაშის შემცირება'],
+            correctAnswer: 'მცდარი ან გამოგონილი ინფორმაციის სარწმუნოდ წარმოჩენა',
+            explanation: 'სამართლებრივ და პროფესიულ გარემოში AI ჰალუცინაციამ შეიძლება გამოიწვიოს დეზინფორმაცია, პასუხისმგებლობის დარღვევა და მტკიცებულებების დამახინჯება.'
+          }
+        ],
+        svg: AVATARS.zviad
+      },
+      {
+        id: 'rati',
+        name: 'რატი სხირტლაძე',
+        role: 'ფიზიკა-მათემატიკა • „ენაგრამის“ (Enagram) შემქმნელი',
+        field: 'ფიზიკა-მათემატიკა და AI',
+        bio: 'ფიზიკა-მათემატიკის მიმართულების მკვლევარი და ქართული ენობრივი ტექნოლოგიის — „ენაგრამის“ (Enagram) შემქმნელი, რომელიც ხელოვნურ ინტელექტსა და ქართულ ენას აერთიანებს.',
+        achievements: 'ქართული ენობრივი AI ინსტრუმენტების შექმნა, ტექსტის ანალიზი და მათემატიკური მოდელირება.',
+        clue: 'მისმა შექმნილმა პლატფორმამ („ენაგრამი“) ქართული ენის ციფრულ დამუშავებაში ახალი ეტაპი გახსნა.',
+        domainQuestions: [
+          {
+            prompt: 'რა არის კორპუსული ლინგვისტიკის მთავარი ამოცანა ქართული ენის ტექნოლოგიებში?',
+            options: ['დიდი ტექსტური მონაცემების სისტემატიზაცია და ანალიზი', 'მხოლოდ ვიდეოფაილების რენდერინგი', '3D პრინტერის კალიბრაცია', 'ელექტროენერგიის ტარიფების გამოთვლა'],
+            correctAnswer: 'დიდი ტექსტური მონაცემების სისტემატიზაცია და ანალიზი',
+            explanation: 'ენობრივი კორპუსები აუცილებელია AI მოდელების, მართლწერის შემმოწმებლებისა და ანალიტიკური ინსტრუმენტების გასავითარებლად.'
+          }
+        ],
+        svg: AVATARS.rati
+      },
+      {
+        id: 'tea',
+        name: 'თეა მეფარიშვილი',
+        role: 'განათლებისა და ტექნოლოგიების ექსპერტი / მკვლევარი',
+        field: 'განათლება და ტექნოლოგიები',
+        bio: 'განათლებისა და ტექნოლოგიების ექსპერტი და მკვლევარი, რომელიც ხელს უწყობს ციფრული ინსტრუმენტებისა და თანამედროვე პედაგოგიური მიდგომების დანერგვას.',
+        achievements: 'ინოვაციური სწავლების მეთოდები, ციფრული განათლების პროექტები და კვლევითი საქმიანობა.',
+        clue: 'მისი პროფესიული ფოკუსია განათლებისა და თანამედროვე ტექნოლოგიების ეფექტური შერწყმა.',
+        domainQuestions: [
+          {
+            prompt: 'რას ეფუძნება კონსტრუქტივისტული მიდგომა ხელოვნური ინტელექტის გამოყენებისას სწავლებაში?',
+            options: ['მოსწავლის მიერ ცოდნის აქტიურ კონსტრუირებას და კრიტიკულ შემოწმებას', 'მზა პასუხების უპირობო კოპირებას', 'საშინაო დავალების სრულ გაუქმებას', 'მხოლოდ დაზეპირებას'],
+            correctAnswer: 'მოსწავლის მიერ ცოდნის აქტიურ კონსტრუირებას და კრიტიკულ შემოწმებას',
+            explanation: 'კონსტრუქტივიზმი AI-ს განიხილავს როგორც კვლევისა და აზროვნების გაღრმავების ინსტრუმენტს და არა მზა პასუხის შემცვლელს.'
+          }
+        ],
+        svg: AVATARS.tea
+      },
+      {
+        id: 'gigi',
+        name: 'გიგი გიორგაძე',
+        role: 'საქართველოს ხელოვნური ინტელექტის ასოციაციის (GAIA) დირექტორი',
+        field: 'ხელოვნური ინტელექტის ასოციაცია',
+        bio: 'საქართველოს ხელოვნური ინტელექტის ასოციაციის (GAIA) დირექტორი, რომელიც ხელს უწყობს AI ეკოსისტემის განვითარებას, ინოვაციურ პარტნიორობებსა და ეთიკური ხელოვნური ინტელექტის პოპულარიზაციას.',
+        achievements: 'AI საზოგადოების კონსოლიდაცია, საერთაშორისო ინიციატივები და ტექნოლოგიური პოლიტიკის მხარდაჭერა.',
+        clue: 'ხელმძღვანელობს საქართველოს ხელოვნური ინტელექტის ასოციაციას (GAIA).',
+        domainQuestions: [
+          {
+            prompt: 'რას გულისხმობს ალგორითმული მიკერძოება (Algorithmic Bias) AI სისტემებში?',
+            options: ['სასწავლო მონაცემების ან დიზაინის გამო სისტემური უთანასწორო შედეგებს', 'მონიტორის ფერების ინვერსიას', 'ინტერნეტის სიჩქარის ზრდას', 'ფაილის ფორმატის შეცვლას'],
+            correctAnswer: 'სასწავლო მონაცემების ან დიზაინის გამო სისტემური უთანასწორო შედეგებს',
+            explanation: 'თუ სასწავლო მონაცემები არარეპრეზენტატულია, AI მოდელმა შეიძლება გააძლიეროს სოციალური ან ენობრივი მიკერძოება.'
+          }
+        ],
+        svg: AVATARS.gigi
+      },
+      {
+        id: 'nikoloz',
+        name: 'ნიკოლოზ მესხიძე',
+        role: 'NC State-ის პროფესორი • საზღვაო, დედამიწისა და ატმოსფეროს მეცნიერებები',
+        field: 'კლიმატი და ატმოსფერო',
+        bio: 'აშშ-ში მოღვაწე ქართველი მეცნიერი და ჩრდილოეთ კაროლინის სახელმწიფო უნივერსიტეტის (NC State) პროფესორი საზღვაო, დედამიწისა და ატმოსფეროს მეცნიერებების დეპარტამენტში.',
+        achievements: 'ატმოსფერული პროცესების კვლევა, ექსტრემალური ამინდის მოვლენების ანალიზი და საერთაშორისო სამეცნიერო პუბლიკაციები.',
+        clue: 'აშშ-ში მოღვაწე ქართველი პროფესორია NC State-ის საზღვაო, დედამიწისა და ატმოსფეროს მეცნიერებების დეპარტამენტში.',
+        domainQuestions: [
+          {
+            prompt: 'რით განსხვავდება ამინდი კლიმატისგან ატმოსფერულ მეცნიერებებში?',
+            options: ['ამინდი მოკლევადიანი მდგომარეობაა, კლიმატი — მრავალწლიანი რეჟიმი', 'კლიმატი მხოლოდ ოკეანის სიღრმეს ზომავს', 'ამინდი მხოლოდ ზამთარში არსებობს', 'განსხვავება არ არსებობს'],
+            correctAnswer: 'ამინდი მოკლევადიანი მდგომარეობაა, კლიმატი — მრავალწლიანი რეჟიმი',
+            explanation: 'ამინდი აღწერს ატმოსფეროს მომენტალურ ან დღეების ცვლილებებს, ხოლო კლიმატი — ათწლეულების სტატისტიკურ სურათს.'
+          },
+          {
+            prompt: 'რა როლი აქვს რიცხვით მოდელირებას ექსტრემალური ამინდის პროგნოზირებაში?',
+            options: ['ფიზიკური განტოლებებით ატმოსფერული პროცესების სიმულაციას', 'მხოლოდ არქივის ფოტოების დათვალიერებას', 'სატელიტური ანტენის ხელით მობრუნებას', 'ტემპერატურის შკალის გაუქმებას'],
+            correctAnswer: 'ფიზიკური განტოლებებით ატმოსფერული პროცესების სიმულაციას',
+            explanation: 'ატმოსფერული მოდელები იყენებს ფიზიკის განტოლებებსა და სუპერკომპიუტერებს ციკლონებისა და ნალექების პროგნოზირებისთვის.'
+          }
+        ],
+        svg: AVATARS.nikoloz
+      },
+      {
+        id: 'avtandil',
+        name: 'ავთანდილ მღებრიშვილი',
+        role: 'საქართველოს რობოტიკის ასოციაციის დამფუძნებელი',
+        field: 'რობოტიკა და ინჟინერია',
+        bio: 'საქართველოს რობოტიკის ასოციაციის დამფუძნებელი, რომელიც ავითარებს საინჟინრო განათლებას, ავტონომიურ სისტემებსა და ახალგაზრდულ ტექნოლოგიურ ინიციატივებს.',
+        achievements: 'რობოტიკის ეკოსისტემის ჩამოყალიბება, საინჟინრო კონკურსები და პრაქტიკული ტექნოლოგიური პროექტები.',
+        clue: 'დააფუძნა საქართველოს რობოტიკის ასოციაცია.',
+        domainQuestions: [
+          {
+            prompt: 'რა ფუნქციას ასრულებს უკუკავშირის მარყუჟი (Feedback Loop) ავტონომიურ რობოტიკაში?',
+            options: ['სენსორების მონაცემების მიხედვით მოძრაობის კორექტირებას', 'ბატარეის ქიმიური შემადგენლობის შეცვლას', 'კოდის კომენტარების წაშლას', 'კორპუსის ფერის ცვლილებას'],
+            correctAnswer: 'სენსორების მონაცემების მიხედვით მოძრაობის კორექტირებას',
+            explanation: 'უკუკავშირის მარყუჟი საშუალებას აძლევს რობოტს შეადაროს მიმდინარე მდგომარეობა მიზანს და შეასწოროს მოქმედება.'
+          },
+          {
+            prompt: 'რომელი კომპონენტი გადააქცევს ელექტრულ სიგნალს ფიზიკურ მოძრაობად რობოტში?',
+            options: ['აქტუატორი / ძრავა', 'ლოგების ფაილი', 'DHCP სერვერი', 'HTML დოკუმენტი'],
+            correctAnswer: 'აქტუატორი / ძრავა',
+            explanation: 'აქტუატორები (სერვოები, ძრავები, პნევმატიკა) უზრუნველყოფენ მექანიკურ გადაადგილებას.'
+          }
+        ],
+        svg: AVATARS.avtandil
+      },
+      {
+        id: 'celestino',
+        name: 'სელესტინო მაგილეიში',
+        role: 'პორტუგალიელი VR ტექნოლოგიის პროფესორი',
+        field: 'VR და იმერსიული ტექნოლოგიები',
+        bio: 'პორტუგალიელი პროფესორი, რომელიც სპეციალიზდება ვირტუალური რეალობის (VR), იმერსიული სიმულაციებისა და ინტერაქტიული ციფრული გარემოების კვლევაში.',
+        achievements: 'VR სიმულაციების არქიტექტურა, აკადემიური კვლევები და საერთაშორისო ტექნოლოგიური თანამშრომლობა.',
+        clue: 'პორტუგალიელი პროფესორია, რომელიც ვირტუალური რეალობის (VR) ტექნოლოგიებზე მუშაობს.',
+        domainQuestions: [
+          {
+            prompt: 'რა არის „პრესენსი“ (Presence) ვირტუალური რეალობის (VR) სისტემებში?',
+            options: ['მომხმარებლის სუბიექტური განცდა, რომ ფიზიკურად იმყოფება ვირტუალურ გარემოში', 'ეკრანის გარჩევადობის შემცირება', 'ყურსასმენის კაბელის სიგრძე', 'ოპერაციული სისტემის განახლება'],
+            correctAnswer: 'მომხმარებლის სუბიექტური განცდა, რომ ფიზიკურად იმყოფება ვირტუალურ გარემოში',
+            explanation: 'იმერსიული სიმულაციების მთავარი მიზანი დაბალი ლატენტობისა და სწორი ტრეკინგის გზით პრესენსის მიღწევაა.'
+          },
+          {
+            prompt: 'რას ნიშნავს 6DoF (Six Degrees of Freedom) VR ტრეკინგში?',
+            options: ['მოძრაობას სამ ღერძზე (X, Y, Z) და ბრუნვას სამ ღერძზე', 'ექვს სხვადასხვა ფერის განათებას', 'მხოლოდ ხმის სიმძლავრის რეგულირებას', 'ექვს მომხმარებელს ერთ ეკრანზე'],
+            correctAnswer: 'მოძრაობას სამ ღერძზე (X, Y, Z) და ბრუნვას სამ ღერძზე',
+            explanation: '6DoF საშუალებას აძლევს მომხმარებელს გადაადგილდეს სივრცეში და დახაროს ან მოაბრუნოს თავი ბუნებრივად.'
+          }
+        ],
+        svg: AVATARS.celestino
+      }
+    ];
+
+    // ===== 3. localStorage (ფოტოები და შეფასების ბანკი) =====
+    const BANK_KEY = 'leaders_quiz_bank_v1';
+    const PHOTO_KEY = 'leaders_custom_photos_v1';
+
+    function loadPhotos() {
+      try {
+        return JSON.parse(localStorage.getItem(PHOTO_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function savePhotos(photos) {
+      try {
+        localStorage.setItem(PHOTO_KEY, JSON.stringify(photos));
+      } catch (err) {
+        console.error('Failed to save photos:', err);
+      }
+    }
+
+    function getExpertMediaHTML(expert) {
+      const photos = loadPhotos();
+      if (photos[expert.id]) {
+        return `<img src="${photos[expert.id]}" alt="${expert.name}" />`;
+      }
+      return expert.svg;
+    }
+
+    function loadBank() {
+      try {
+        const raw = localStorage.getItem(BANK_KEY);
+        if (!raw) {
+          const sample = [
+            {
+              id: 'sample-1',
+              name: 'გიორგი მაისურაძე',
+              studentClass: 'სტუდენტი',
+              date: '2026-12-19 11:30',
+              score: 19,
+              total: 20,
+              percent: 95,
+              timeSec: 84,
+              hintsUsed: 1,
+              strongFields: EXPERTS.map(e => e.field),
+              missedTopics: [],
+              badge: 'ინოვაციების ლიდერი',
+              aiFeedback: 'ბრწყინვალე შედეგი! შესანიშნავად იცნობთ თანამედროვე ლიდერებსა და მკვლევრებს.'
+            }
+          ];
+          localStorage.setItem(BANK_KEY, JSON.stringify(sample));
+          return sample;
+        }
+        return JSON.parse(raw);
+      } catch {
+        return [];
+      }
+    }
+
+    function saveBank(bank) {
+      try {
+        localStorage.setItem(BANK_KEY, JSON.stringify(bank));
+      } catch (err) {
+        console.error('Failed to save bank:', err);
+      }
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ===== 4. ტესტის კითხვების გენერაცია (20 კითხვა: 8 ექსპერტის შესახებ + 12 დარგობრივი) =====
+    function buildQuestions() {
+      const allNames = EXPERTS.map(e => e.name);
+
+      // ზუსტად 8 კითხვა — თითოეული ექსპერტის ამოცნობა 8 პასუხის ველით
+      const expertQuestions = EXPERTS.map(e => ({
+        expert: e,
+        field: e.field,
+        category: 'expert',
+        prompt: `ვინ არის ეს თანამედროვე ლიდერი და მკვლევარი? (${e.role})`,
+        clue: (e.clue && e.clue.trim()) || `მინიშნება (${e.field}): ეს კითხვა უკავშირდება ${e.name}-ის დარგს.`,
+        correctAnswer: e.name,
+        options: shuffle(allNames),
+        explanation: `${e.name} — ${e.bio}`
+      }));
+
+      // ზუსტად 12 კითხვა — ექსპერტების საკუთარი დარგებიდან (4 არჩევანი)
+      const domainPool = EXPERTS.flatMap(e =>
+        (e.domainQuestions || []).map(dq => ({
+          expert: e,
+          field: e.field,
+          category: 'domain',
+          prompt: dq.prompt,
+          clue: (dq.clue && dq.clue.trim()) || `მინიშნება (${e.field}): ეს კითხვა უკავშირდება ${e.name}-ის დარგს.`,
+          correctAnswer: dq.correctAnswer,
+          options: shuffle(dq.options).slice(0, 4),
+          explanation: `${dq.explanation} (${e.name} — ${e.field})`
+        }))
+      );
+
+      const selectedDomainQuestions = shuffle(domainPool).slice(0, 12);
+
+      return shuffle([...expertQuestions, ...selectedDomainQuestions]);
+    }
+
+    // ===== 5. ჩაშენებული AI შემფასებელი =====
+    function evaluateWithAI({ name, score, total, timeSec, hintsUsed, results }) {
+      const percent = Math.max(0, Math.round((score / total) * 100));
+      const fieldStats = {};
+      const missedTopics = [];
+
+      results.forEach(r => {
+        if (!fieldStats[r.field]) fieldStats[r.field] = { ok: 0, all: 0 };
+        fieldStats[r.field].all += 1;
+        if (r.isCorrect) fieldStats[r.field].ok += 1;
+        else missedTopics.push(r.expertName);
+      });
+
+      const strongFields = Object.keys(fieldStats).filter(f => fieldStats[f].ok / fieldStats[f].all >= 0.75);
+      const weakFields = Object.keys(fieldStats).filter(f => fieldStats[f].ok / fieldStats[f].all < 0.75);
+
+      let badge = 'ცნობისმოყვარე მკვლევარი';
+      let medal = '💡';
+      let summary = '';
+
+      if (percent >= 90) {
+        badge = 'ინოვაციების ლიდერი';
+        medal = '🏆';
+        summary = `${name}, ეს არის ბრწყინვალე შედეგი (${percent}%)! შესანიშნავად იცნობთ თანამედროვე ლიდერებსა და მკვლევრებს.`;
+      } else if (percent >= 75) {
+        badge = 'ციფრული ეპოქის მცოდნე';
+        medal = '🥇';
+        summary = `ყოჩაღ, ${name}! შენი შედეგი (${percent}%) ძალიან მაღალია. კარგად არჩევთ დარგებსა და ექსპერტების როლებს.`;
+      } else if (percent >= 50) {
+        badge = 'განვითარებაზე ორიენტირებული';
+        medal = '🥈';
+        summary = `კარგი მცდელობაა, ${name}! გადახედეთ „ექსპერტების გალერეას“ და შემდეგ ცდაზე აუცილებლად გააუმჯობესებთ შედეგს.`;
+      } else {
+        badge = 'დამწყები აღმომჩენი';
+        medal = '🌱';
+        summary = `არაუშავს, ${name}! გაეცანით გალერეაში რვავე ექსპერტის ბიოგრაფიას და სცადეთ ტესტის ხელახლა გავლა.`;
+      }
+
+      const avgPerQ = Math.round(timeSec / total);
+      const speedNote = avgPerQ <= 7
+        ? `სწრაფი რეაქცია (${avgPerQ} წმ/კითხვა).`
+        : avgPerQ <= 15
+        ? `დაბალანსებული ტემპი (${avgPerQ} წმ/კითხვა).`
+        : `გააზრებული, მშვიდი ტემპი (${avgPerQ} წმ/კითხვა).`;
+
+      const hintNote = hintsUsed === 0
+        ? 'სრულიად დამოუკიდებელი მუშაობა (0 მინიშნება).'
+        : `გამოყენებულია ${hintsUsed} მინიშნება.`;
+
+      const uniqueMissed = [...new Set(missedTopics)];
+      const recommendation = uniqueMissed.length
+        ? `გირჩევთ გადახედოთ შემდეგი თემების/ექსპერტების მასალებს: ${uniqueMissed.join(', ')}.`
+        : 'შეცდომა არ დაგიშვიათ! სცადეთ დროის რეკორდის გაუმჯობესება.';
+
+      return { percent, badge, medal, summary, speedNote, hintNote, strongFields, weakFields, missedTopics: uniqueMissed, recommendation };
+    }
+
+    // ===== 6. აპლიკაციის მდგომარეობა და ნავიგაცია =====
+    const state = {
+      studentName: '',
+      studentClass: '',
+      pool: [],
+      currentIndex: 0,
+      score: 0,
+      hintsUsed: 0,
+      hintUsedThisQ: false,
+      answers: [],
+      startTime: 0,
+      timerInterval: null,
+      answered: false
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+      if (tabId === 'bank-tab') renderBank();
+      if (tabId === 'gallery-tab') renderGallery();
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    // ===== 7. ტესტის ლოგიკა =====
+    document.getElementById('start-quiz-btn').addEventListener('click', () => {
+      const nameInput = document.getElementById('student-name');
+      const classInput = document.getElementById('student-class');
+      const err = document.getElementById('name-error');
+
+      if (!nameInput.value.trim()) {
+        err.style.display = 'block';
+        nameInput.focus();
+        return;
+      }
+      err.style.display = 'none';
+
+      state.studentName = nameInput.value.trim();
+      state.studentClass = classInput.value;
+      state.pool = buildQuestions();
+      state.currentIndex = 0;
+      state.score = 0;
+      state.hintsUsed = 0;
+      state.answers = [];
+      state.startTime = Date.now();
+
+      document.getElementById('quiz-intro').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-active').style.display = 'block';
+      document.getElementById('active-student-badge').textContent = `👤 ${state.studentName} (${state.studentClass})`;
+
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+        document.getElementById('timer-badge').textContent = `⏱️ ${formatTime(elapsed)}`;
+      }, 500);
+
+      renderQuestion();
+    });
+
+    function renderQuestion() {
+      const q = state.pool[state.currentIndex];
+      state.answered = false;
+      const isExpertQ = q?.category === 'expert';
+      const qTypeLabel = isExpertQ ? 'ექსპერტი (8 არჩევანი)' : 'დარგი (4 არჩევანი)';
+      document.getElementById('question-counter').textContent = `კითხვა ${state.currentIndex + 1} / ${state.pool.length} • ${qTypeLabel}`;
+      document.getElementById('score-badge').textContent = `⭐ ქულა: ${Number(state.score.toFixed(2))}`;
+      document.getElementById('hint-count-badge').textContent = `💡 მინიშნება: ${state.hintsUsed}`;
+      document.getElementById('progress-bar').style.width = `${(state.currentIndex / state.pool.length) * 100}%`;
+      document.getElementById('portrait-container').innerHTML = getExpertMediaHTML(q.expert);
+
+      const clueEl = document.getElementById('portrait-clue');
+      const clueBtn = document.getElementById('show-clue-btn');
+      const resolvedClue = (q.clue && q.clue.trim()) || `მინიშნება (${q.field}): ეს კითხვა უკავშირდება ${q.expert?.name || 'ექსპერტის'}-ის დარგს.`;
+      clueEl.style.display = 'none';
+      clueEl.textContent = `მინიშნება: ${resolvedClue}`;
+      clueBtn.style.display = 'inline-flex';
+      clueBtn.disabled = false;
+
+      document.getElementById('question-field').textContent = `დარგი: ${q.field}`;
+      document.getElementById('question-text').textContent = q.prompt;
+
+      const factBox = document.getElementById('fact-box');
+      factBox.style.display = 'none';
+      factBox.className = 'fact-box';
+      document.getElementById('next-btn').style.display = 'none';
+
+      const letters = ['ა', 'ბ', 'გ', 'დ', 'ე', 'ვ', 'ზ', 'თ'];
+      const optionsEl = document.getElementById('options-container');
+      optionsEl.classList.toggle('eight-options', isExpertQ);
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[i] || (i + 1)}</span><span>${opt}</span>`;
+        btn.addEventListener('click', () => handleAnswer(opt, btn));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById('show-clue-btn').addEventListener('click', () => {
+      if (state.hintUsedThisQ || state.answered) return;
+      state.hintUsedThisQ = true;
+      state.hintsUsed += 1;
+      document.getElementById('portrait-clue').style.display = 'block';
+      document.getElementById('show-clue-btn').disabled = true;
+      document.getElementById('show-clue-btn').style.display = 'none';
+      document.getElementById('hint-count-badge').textContent = `💡 მინიშნება: ${state.hintsUsed}`;
+    });
+
+    function handleAnswer(selected, clickedBtn) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.pool[state.currentIndex];
+      const isCorrect = selected === q.correctAnswer;
+      if (isCorrect) state.score += state.hintUsedThisQ ? 0.75 : 1;
+
+      state.answers.push({ expertName: q.correctAnswer, field: q.field, isCorrect });
+
+      document.getElementById('show-clue-btn').disabled = true;
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.disabled = true;
+        const text = btn.querySelector('span:last-child').textContent;
+        if (text === q.correctAnswer) btn.classList.add('correct');
+        else if (btn === clickedBtn && !isCorrect) btn.classList.add('wrong');
+      });
+
+      document.getElementById('score-badge').textContent = `⭐ ქულა: ${Number(state.score.toFixed(2))}`;
+      document.getElementById('progress-bar').style.width = `${((state.currentIndex + 1) / state.pool.length) * 100}%`;
+
+      const factBox = document.getElementById('fact-box');
+      factBox.classList.add(isCorrect ? 'correct-box' : 'wrong-box');
+      document.getElementById('fact-title').textContent = isCorrect
+        ? `✅ სწორია! ${q.correctAnswer}`
+        : `❌ არასწორია. სწორი პასუხია: ${q.correctAnswer}`;
+      document.getElementById('fact-text').textContent = q.explanation;
+      factBox.style.display = 'block';
+
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.textContent = state.currentIndex === state.pool.length - 1 ? 'შედეგების და AI შეფასების ნახვა →' : 'შემდეგი კითხვა →';
+      nextBtn.style.display = 'inline-flex';
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.pool.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      const timeSec = Math.max(1, Math.floor((Date.now() - state.startTime) / 1000));
+      const finalScore = Number(state.score.toFixed(2));
+      const ai = evaluateWithAI({
+        name: state.studentName,
+        score: finalScore,
+        total: state.pool.length,
+        timeSec,
+        hintsUsed: state.hintsUsed,
+        results: state.answers
+      });
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const record = {
+        id: 'rec-' + Date.now(),
+        name: state.studentName,
+        studentClass: state.studentClass,
+        date: dateStr,
+        score: finalScore,
+        total: state.pool.length,
+        percent: ai.percent,
+        timeSec,
+        hintsUsed: state.hintsUsed,
+        strongFields: ai.strongFields,
+        missedTopics: ai.missedTopics,
+        badge: ai.badge,
+        aiFeedback: ai.summary
+      };
+
+      const bank = loadBank();
+      bank.unshift(record);
+      saveBank(bank);
+
+      document.getElementById('quiz-active').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'block';
+
+      document.getElementById('result-medal').textContent = ai.medal;
+      document.getElementById('result-greeting').textContent = `ყოჩაღ, ${state.studentName}!`;
+      document.getElementById('result-subtitle').textContent = `${state.studentClass} • შედეგი შენახულია შეფასების ბანკში.`;
+      document.getElementById('res-score').textContent = `${finalScore}/${state.pool.length}`;
+      document.getElementById('res-percent').textContent = `${ai.percent}%`;
+      document.getElementById('res-time').textContent = `${timeSec} წმ`;
+      document.getElementById('res-hints').textContent = `${state.hintsUsed}`;
+
+      document.getElementById('result-ai-panel').innerHTML = `
+        <div class="ai-header">
+          <div class="ai-icon">🤖</div>
+          <div>
+            <h3 style="color: var(--navy); font-size: 1.08rem;">AI შემფასებლის პერსონალური ანალიზი</h3>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">ავტომატური უკუკავშირი და რეკომენდაციები</div>
+          </div>
+        </div>
+        <div class="ai-title-tag">🏅 მინიჭებული ბეიჯი: ${ai.badge}</div>
+        <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">${ai.summary}</p>
+        <p style="font-size: 0.88rem; color: var(--accent); font-weight: 600;">⏱️ ${ai.speedNote} • 💡 ${ai.hintNote}</p>
+        <div class="ai-grid">
+          <div class="ai-subbox">
+            <h5>💪 ძლიერი დარგები</h5>
+            <p>${ai.strongFields.length ? ai.strongFields.join(', ') : 'სცადეთ ხელახლა დარგების გასამყარებლად.'}</p>
+          </div>
+          <div class="ai-subbox">
+            <h5>📌 AI რეკომენდაცია</h5>
+            <p>${ai.recommendation}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('retry-btn').addEventListener('click', () => {
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-intro').style.display = 'block';
+    });
+
+    document.getElementById('go-bank-btn').addEventListener('click', () => switchTab('bank-tab'));
+
+    // ===== 8. შეფასების ბანკი =====
+    function renderBank() {
+      const bank = loadBank();
+      const search = document.getElementById('bank-search').value.trim().toLowerCase();
+      const classSelect = document.getElementById('bank-filter-class');
+      const sortMode = document.getElementById('bank-sort').value;
+      const selectedClass = classSelect.value;
+
+      const classes = [...new Set(bank.map(r => r.studentClass))];
+      classSelect.innerHTML = `<option value="ALL">ყველა ჯგუფი</option>` +
+        classes.map(c => `<option value="${c}" ${c === selectedClass ? 'selected' : ''}>${c}</option>`).join('');
+
+      let filtered = bank.filter(r => {
+        const matchClass = selectedClass === 'ALL' || r.studentClass === selectedClass;
+        const matchSearch = !search ||
+          r.name.toLowerCase().includes(search) ||
+          r.studentClass.toLowerCase().includes(search) ||
+          (r.badge || '').toLowerCase().includes(search);
+        return matchClass && matchSearch;
+      });
+
+      if (sortMode === 'percent_desc') filtered.sort((a, b) => b.percent - a.percent);
+      else if (sortMode === 'percent_asc') filtered.sort((a, b) => a.percent - b.percent);
+      else if (sortMode === 'time_asc') filtered.sort((a, b) => a.timeSec - b.timeSec);
+
+      document.getElementById('bank-total-attempts').textContent = bank.length;
+      if (bank.length > 0) {
+        const avgPct = Math.round(bank.reduce((s, r) => s + r.percent, 0) / bank.length);
+        const avgSec = Math.round(bank.reduce((s, r) => s + r.timeSec, 0) / bank.length);
+        const top = [...bank].sort((a, b) => b.percent - a.percent || a.timeSec - b.timeSec)[0];
+        document.getElementById('bank-avg-percent').textContent = `${avgPct}%`;
+        document.getElementById('bank-avg-time').textContent = `${avgSec} წმ`;
+        document.getElementById('bank-top-student').textContent = top.name;
+
+        document.getElementById('class-ai-summary').innerHTML = `
+          <p style="font-size: 0.92rem;">
+            <strong>🤖 AI შეჯამება:</strong> ბანკში დაფიქსირებულია <strong>${bank.length}</strong> შედეგი, საშუალო მაჩვენებლით <strong>${avgPct}%</strong>.
+          </p>
+        `;
+      } else {
+        document.getElementById('bank-avg-percent').textContent = '0%';
+        document.getElementById('bank-avg-time').textContent = '0 წმ';
+        document.getElementById('bank-top-student').textContent = '—';
+        document.getElementById('class-ai-summary').innerHTML = `<p style="font-size: 0.9rem;">შეფასების ბანკი ცარიელია.</p>`;
+      }
+
+      const tbody = document.getElementById('bank-tbody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--text-muted); padding: 2rem;">შედეგები არ მოიძებნა</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const cls = r.percent >= 75 ? 'score-high' : r.percent >= 50 ? 'score-mid' : 'score-low';
+        return `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.studentClass}</td>
+            <td>${r.date}</td>
+            <td>${r.score}/${r.total}</td>
+            <td><span class="score-pill ${cls}">${r.percent}%</span></td>
+            <td>${r.timeSec} წმ / 💡${r.hintsUsed || 0}</td>
+            <td><span style="font-size:0.82rem; font-weight:600; color: var(--accent);">${r.badge}</span></td>
+            <td style="white-space: nowrap;">
+              <button class="btn btn-outline" style="padding: 0.25rem 0.55rem; font-size:0.78rem;" onclick="openModal('${r.id}')">🤖 AI</button>
+              <button class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size:0.78rem;" onclick="deleteRecord('${r.id}')">🗑️</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.deleteRecord = function(id) {
+      saveBank(loadBank().filter(r => r.id !== id));
+      renderBank();
+    };
+
+    document.getElementById('bank-search').addEventListener('input', renderBank);
+    document.getElementById('bank-filter-class').addEventListener('change', renderBank);
+    document.getElementById('bank-sort').addEventListener('change', renderBank);
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const bank = loadBank();
+      const headers = ['მონაწილე', 'ჯგუფი', 'თარიღი', 'ქულა', 'სულ', 'პროცენტი(%)', 'დრო(წმ)', 'მინიშნება', 'AI ბეიჯი', 'AI უკუკავშირი'];
+      const rows = bank.map(r => [
+        r.name, r.studentClass, r.date, r.score, r.total, r.percent, r.timeSec, r.hintsUsed || 0, r.badge, (r.aiFeedback || '').replace(/,/g, ';')
+      ]);
+      const csvContent = '\uFEFF' + [headers, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'შეფასების_ბანკი_ლიდერები.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('reset-bank-btn').addEventListener('click', () => {
+      saveBank([]);
+      renderBank();
+    });
+
+    window.openModal = function(id) {
+      const record = loadBank().find(r => r.id === id);
+      if (!record) return;
+      document.getElementById('modal-title').textContent = `🤖 AI შეფასება — ${record.name}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="ai-title-tag">🏅 ${record.badge}</div>
+        <p style="margin-bottom: 0.75rem;"><strong>ჯგუფი:</strong> ${record.studentClass} • <strong>ქულა:</strong> ${record.score}/${record.total} (${record.percent}%) • <strong>დრო:</strong> ${record.timeSec} წმ</p>
+        <p style="margin-bottom: 0.75rem; background: var(--bg-soft); padding: 0.85rem; border-radius: 10px;">${record.aiFeedback}</p>
+        <p style="font-size: 0.9rem;"><strong>💪 ძლიერი დარგები:</strong> ${record.strongFields?.length ? record.strongFields.join(', ') : 'არ არის დაფიქსირებული'}</p>
+      `;
+      document.getElementById('ai-modal').classList.add('open');
+    };
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      document.getElementById('ai-modal').classList.remove('open');
+    });
+
+    // ===== 9. ექსპერტების გალერეა + რეალური ფოტოს ატვირთვა =====
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const photos = loadPhotos();
+
+      grid.innerHTML = EXPERTS.map(e => `
+        <article class="bio-card">
+          <div class="bio-portrait">${getExpertMediaHTML(e)}</div>
+          <div class="bio-body">
+            <span class="field-tag" style="width: fit-content;">${e.field}</span>
+            <h3>${e.name}</h3>
+            <div class="bio-role">${e.role}</div>
+            <p>${e.bio}</p>
+            <p style="font-size: 0.82rem; color: var(--navy);"><strong>მიმართულებები:</strong> ${e.achievements}</p>
+            <div class="upload-actions">
+              <label class="btn btn-accent" style="padding: 0.45rem 0.85rem; font-size: 0.82rem; cursor: pointer;">
+                📷 ატვირთე სურათი
+                <input type="file" accept="image/*" class="file-input-hidden" data-expert-id="${e.id}" />
+              </label>
+              ${photos[e.id] ? `<button class="btn btn-outline" style="padding: 0.45rem 0.75rem; font-size: 0.8rem;" onclick="resetPhoto('${e.id}')">↩️ ნაგულისხმევი</button>` : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('input[type="file"]').forEach(input => {
+        input.addEventListener('change', (ev) => {
+          const file = ev.target.files?.[0];
+          const expertId = ev.target.dataset.expertId;
+          if (!file || !expertId) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const current = loadPhotos();
+            current[expertId] = reader.result;
+            savePhotos(current);
+            renderGallery();
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+    }
+
+    window.resetPhoto = function(expertId) {
+      const current = loadPhotos();
+      delete current[expertId];
+      savePhotos(current);
+      renderGallery();
+    };
+
+    loadBank();
+  </script>
+</body>
+</html>
